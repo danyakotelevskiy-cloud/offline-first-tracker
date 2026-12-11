@@ -1,0 +1,17 @@
+{
+  "name": "offline-first-tracker",
+  "version": "1.0.0",
+  "description": "Offline-first трекер заявок и задач на IndexedDB, Outbox, Service Worker и Express",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

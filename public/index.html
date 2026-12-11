@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline-first Трекер заявок и задач</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div>
+          <h1>Offline-first трекер заявок</h1>
+          <p class="subtitle">IndexedDB + Outbox + Optimistic UI + Service Worker</p>
+        </div>
+        <div class="status-controls">
+          <span id="net-badge" class="badge badge-online">Онлайн</span>
+          <span class="queue-counter">
+            В очереди на отправку: <strong id="outbox-count">0</strong>
+          </span>
+          <button id="sync-btn" type="button" class="btn btn-primary">
+            Синхронизировать сейчас
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Новая заявка / задача</h2>
+        <form id="task-form" class="task-form">
+          <input
+            id="task-title"
+            type="text"
+            class="input"
+            placeholder="Например: Проверить датчик на складе №3"
+            required
+          />
+          <select id="task-priority" class="select" aria-label="Приоритет">
+            <option value="high">Высокий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="low">Низкий</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Добавить задачу</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Список задач</h2>
+        <div id="tasks-list" class="tasks-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Лог синхронизации</h2>
+        <ul id="sync-log" class="sync-log"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
